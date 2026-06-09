@@ -16,21 +16,7 @@ A premium, highly interactive retro game-inspired portfolio website built with *
 * **Custom Responsive D-Pad**: A physical retro console D-pad overlay is rendered on mobile viewports for seamless touch controls.
 * **Precise Edge Boundaries**: Tracks viewport dimensions dynamically with a `ResizeObserver` to restrict character movement perfectly to the game boundaries on all screen sizes.
 
-### 2. retroOS Browser Window Panels
-* **About Me**:
-  * **Bio**: Your SDE resume summary showcasing GymNexus SaaS deployment and DSA foundations.
-  * **Tech Arsenal**: Interactive tag cloud presenting 19 core languages, frameworks, databases, and tools.
-  * **Education & Achievements**: Split-column layout holding certificates, LeetCode solved counts, Chandigarh University B.E. CSE (**7.82 CGPA**), and school details with clickable links.
-* **Portfolio Deck**:
-  * **Isometric Browser Stack**: A 3D-stacked deck of your projects (GymNexus, CampusKart, TrueWire). Click to cycle cards in depth.
-  * **Interactive SaaS Dashboards**: Fully functioning mock dashboard previews containing active state increments, marketplace bidding simulators, and crawler updates.
-* **Contact Terminal**:
-  * **Profile Hooks**: Social buttons with hover elevations, a contribution grid commit mock-up, and real-time LeetCode status query.
-  * **LeetCode API**: Next.js server route querying the LeetCode GraphQL API to pull live solved stats dynamically.
-  * **FormSubmit Integration**: Fully functioning AJAX contact form delivering messages straight to your inbox.
-  * **Interactive PDF Resume**: Clean printable resume sheet with a confetti celebration launcher trigger.
 
----
 
 ## 🛠️ Tech Stack
 
