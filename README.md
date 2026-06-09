@@ -1,5 +1,6 @@
 # 🕹️ Khushal Sharma — Interactive Retro-Game Portfolio
 
+Live Link -  https://ks-portfolio-theta.vercel.app
 A premium, highly interactive retro game-inspired portfolio website built with **Next.js**, **TypeScript**, and **Framer Motion**. It features a 2.5D top-down game lobby where visitors can navigate a custom 3D cartoon avatar to explore different sections of your professional profile.
 
 ---
