@@ -1,0 +1,211 @@
+import React from "react";
+import { Award, Briefcase, BookOpen } from "lucide-react";
+
+export const AboutView: React.FC = () => {
+  const skills = [
+    "Java",
+    "C++",
+    "JavaScript",
+    "React.js",
+    "Spring Boot",
+    "Spring Security",
+    "JWT",
+    "REST APIs",
+    "WebSockets",
+    "MySQL",
+    "Docker",
+    "Git",
+    "Vercel",
+    "ZXing",
+    "DSA",
+    "OOP",
+    "DBMS",
+    "Networks",
+    "OS",
+  ];
+
+  return (
+    <div className="w-full max-w-4xl mx-auto px-6 py-12 md:py-20 select-none custom-cursor">
+      {/* Bio Section */}
+      <div className="mb-12 md:mb-16">
+        <h1 className="font-sans text-3xl md:text-5xl font-extrabold text-black tracking-tight mb-4">
+          Hi, my name is Khushal Sharma.
+        </h1>
+        <h2 className="font-pixel text-base md:text-xl text-[#7d1c2b] mb-8 leading-relaxed">
+          I build scalable products, not just websites.
+        </h2>
+        <div className="font-sans text-base md:text-lg text-neutral-700 space-y-6 max-w-2xl leading-relaxed">
+          <p>
+            Full-stack Software Engineer with hands-on experience shipping production-grade applications end-to-end.
+            Independently built and deployed <strong>GymNexus</strong> — a live SaaS platform with JWT security, QR access, and
+            automated email workflows.
+          </p>
+          <p>
+            Solved DSA problems with strong foundations in OOP, DBMS, and REST API architecture. Seeking SDE roles.
+          </p>
+        </div>
+      </div>
+
+      {/* Grid containing Experience and Arsenal */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+        {/* Left Column: Tech Arsenal */}
+        <div className="bg-white p-6 neo-border neo-shadow">
+          <div className="flex items-center gap-3 mb-6">
+            <Briefcase className="w-6 h-6 stroke-[2.5px] text-black" />
+            <h3 className="font-pixel text-xs md:text-sm text-black uppercase tracking-wider font-bold">
+              Tech Arsenal
+            </h3>
+          </div>
+          <p className="font-sans text-xs md:text-sm text-neutral-500 mb-6">
+            Here are the core technologies I build with on a daily basis:
+          </p>
+          <div className="flex flex-wrap gap-2.5">
+            {skills.map((skill) => (
+              <span
+                key={skill}
+                className="px-3.5 py-1.5 bg-[#f8f8f8] neo-border rounded-md font-pixel text-[9px] text-black font-semibold hover:bg-[#d5a6ff] hover:-translate-y-0.5 transition-all cursor-pointer"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Column: Achievements & Education */}
+        <div className="flex flex-col gap-6">
+          {/* Achievements Card */}
+          <div className="bg-white p-6 neo-border neo-shadow flex-1 flex flex-col">
+            <div className="flex items-center gap-3 mb-6">
+              <Award className="w-6 h-6 stroke-[2.5px] text-black" />
+              <h3 className="font-pixel text-xs md:text-sm text-black uppercase tracking-wider font-bold">
+                Achievements
+              </h3>
+            </div>
+            
+            <div className="space-y-4 flex-1 flex flex-col justify-center">
+              <div className="flex gap-4">
+                <div className="w-2.5 h-2.5 bg-[#7d1c2b] neo-border mt-1.5 shrink-0" />
+                <div>
+                  <h4 className="font-sans font-bold text-sm text-black">
+                    450+ LeetCode Problems Solved
+                  </h4>
+                  <p className="font-sans text-xs text-neutral-500">
+                    Consistent algorithmic practice & DSA mastery
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-2.5 h-2.5 bg-[#ffe58f] neo-border mt-1.5 shrink-0" />
+                <div>
+                  <h4 className="font-sans font-bold text-sm text-black">
+                    NPTEL Cloud Computing Certified
+                  </h4>
+                  <p className="font-sans text-xs text-neutral-500">
+                    Distributed systems & cloud service architectures
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-2.5 h-2.5 bg-[#d5a6ff] neo-border mt-1.5 shrink-0" />
+                <div>
+                  <h4 className="font-sans font-bold text-sm text-black">
+                    NPTEL Internet of Things Certified
+                  </h4>
+                  <p className="font-sans text-xs text-neutral-500">
+                    Sensor interfacing & IoT network architectures
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Education Card */}
+          <div className="bg-white p-6 neo-border neo-shadow flex-1 flex flex-col">
+            <div className="flex items-center gap-3 mb-6">
+              <BookOpen className="w-6 h-6 stroke-[2.5px] text-black" />
+              <h3 className="font-pixel text-xs md:text-sm text-black uppercase tracking-wider font-bold">
+                Education
+              </h3>
+            </div>
+            
+            <div className="space-y-4 flex-1 flex flex-col justify-center">
+              <div className="flex gap-4">
+                <div className="w-2.5 h-2.5 bg-[#d5a6ff] neo-border mt-1.5 shrink-0" />
+                <div className="flex-1">
+                  <div className="flex justify-between items-baseline flex-wrap gap-x-2">
+                    <h4 className="font-sans font-bold text-sm text-black">
+                      <a
+                        href="https://chandigarhuniversity.cuchd.in/?utm_source=Google&utm_medium=GSN&utm_campaign=CUM2526JU-Mar-Chandigarh-University-Common-LG-RMKT-Google-GSN-ZA-Anurag-CU_Moh-BrandKwds-Mohali_Chd-Kwds-cuchd-Z0ABC&campaignID=23704591136&adgroupid=192125071582&ad_id=802896535847&gad_source=1&gad_campaignid=23704591136&gbraid=0AAAAADj6Ic-SzxRPu8kxREE8QAkrKUyl-&gclid=CjwKCAjw857RBhAgEiwAI-1yKJ0P2jLBu4Zetn-3xebqn3ysFUqPRek_aCJ9h43QxKd2gdsesjurIhoCuYIQAvD_BwE"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline hover:text-[#7d1c2b] transition-colors"
+                      >
+                        Chandigarh University
+                      </a>
+                    </h4>
+                    <span className="font-sans text-[10px] text-neutral-500 shrink-0">
+                      2022 – 2026
+                    </span>
+                  </div>
+                  <p className="font-sans text-xs text-neutral-600">
+                    B.E. Computer Science & Engineering (7.82 CGPA)
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-2.5 h-2.5 bg-[#ffe58f] neo-border mt-1.5 shrink-0" />
+                <div className="flex-1">
+                  <div className="flex justify-between items-baseline flex-wrap gap-x-2">
+                    <h4 className="font-sans font-bold text-sm text-black">
+                      <a
+                        href="https://www.goodshepherdpublicschool.in/home.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline hover:text-[#7d1c2b] transition-colors"
+                      >
+                        Good Shepherd Public School
+                      </a>
+                    </h4>
+                    <span className="font-sans text-[10px] text-neutral-500 shrink-0">
+                      2021 – 2022
+                    </span>
+                  </div>
+                  <p className="font-sans text-xs text-neutral-600">
+                    Class XII – CBSE
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-2.5 h-2.5 bg-[#7d1c2b] neo-border mt-1.5 shrink-0" />
+                <div className="flex-1">
+                  <div className="flex justify-between items-baseline flex-wrap gap-x-2">
+                    <h4 className="font-sans font-bold text-sm text-black">
+                      <a
+                        href="https://www.goodshepherdpublicschool.in/home.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline hover:text-[#7d1c2b] transition-colors"
+                      >
+                        Good Shepherd Public School
+                      </a>
+                    </h4>
+                    <span className="font-sans text-[10px] text-neutral-500 shrink-0">
+                      2019 – 2020
+                    </span>
+                  </div>
+                  <p className="font-sans text-xs text-neutral-600">
+                    Class X – CBSE
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
