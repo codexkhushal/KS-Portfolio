@@ -268,7 +268,7 @@ export const PortfolioView: React.FC<PortfolioViewProps> = ({
         </svg>
 
         <p className="font-sans text-sm md:text-base text-neutral-500 mt-6 max-w-sm leading-relaxed">
-          Cycle through the stacked browser windows to interact with simulated live features of my flagship SaaS projects.
+          Cycle through the stacked browser windows to interact with my projects.
         </p>
 
         {/* Stack Cycle Button */}
