@@ -3,25 +3,25 @@ import { Award, Briefcase, BookOpen } from "lucide-react";
 
 export const AboutView: React.FC = () => {
   const skills = [
-    { name: "Java", tooltip: "Backend" },
-    { name: "C++", tooltip: "Systems" },
-    { name: "JavaScript", tooltip: "Web-Script" },
-    { name: "React.js", tooltip: "Frontend" },
-    { name: "Spring Boot", tooltip: "Microservices" },
-    { name: "Spring Security", tooltip: "Auth-Security" },
-    { name: "JWT", tooltip: "Secure-Token" },
-    { name: "REST APIs", tooltip: "Web-Service" },
-    { name: "WebSockets", tooltip: "Real-Time" },
-    { name: "MySQL", tooltip: "SQL-Database" },
-    { name: "Docker", tooltip: "Containers" },
-    { name: "Git", tooltip: "Version-Control" },
-    { name: "Vercel", tooltip: "Web-Hosting" },
-    { name: "ZXing", tooltip: "QR-Scanner" },
-    { name: "DSA", tooltip: "Algorithms" },
-    { name: "OOP", tooltip: "Object-Oriented" },
-    { name: "DBMS", tooltip: "Relational-Data" },
-    { name: "Networks", tooltip: "Connectivity" },
-    { name: "OS", tooltip: "Kernel-System" },
+    { name: "Java", tooltip: "Class-Based Object-Oriented Language" },
+    { name: "C++", tooltip: "High-Performance Systems Language" },
+    { name: "JavaScript", tooltip: "Dynamic Multi-Paradigm Web Language" },
+    { name: "React.js", tooltip: "Component-Based Web UI Library" },
+    { name: "Spring Boot", tooltip: "Microservices Java Framework" },
+    { name: "Spring Security", tooltip: "Robust Auth & Access Control" },
+    { name: "JWT", tooltip: "Secure, Compact JSON Web Tokens" },
+    { name: "REST APIs", tooltip: "Stateless HTTP Web Services" },
+    { name: "WebSockets", tooltip: "Real-Time Bi-directional Communication" },
+    { name: "MySQL", tooltip: "Open-Source Relational Database (RDBMS)" },
+    { name: "Docker", tooltip: "OS-Level Containerization Platform" },
+    { name: "Git", tooltip: "Distributed Version Control System" },
+    { name: "Vercel", tooltip: "Serverless Frontend Hosting Platform" },
+    { name: "ZXing", tooltip: "Multi-Format Barcode/QR Reader Library" },
+    { name: "DSA", tooltip: "Data Structures & Algorithmic Design" },
+    { name: "OOP", tooltip: "Object-Oriented Programming Paradigm" },
+    { name: "DBMS", tooltip: "Database Management System Software" },
+    { name: "Networks", tooltip: "Interconnected Data Exchange Protocols" },
+    { name: "OS", tooltip: "System Software Managing Hardware Assets" },
   ];
 
   return (
@@ -34,15 +34,31 @@ export const AboutView: React.FC = () => {
         <h2 className="font-pixel text-xs sm:text-base md:text-xl text-[#7d1c2b] mb-4 md:mb-8 leading-relaxed">
           I build scalable products, not just websites.
         </h2>
-        <div className="font-sans text-base md:text-lg text-neutral-700 space-y-6 max-w-2xl leading-relaxed">
-          <p>
-            Full-stack Software Engineer with hands-on experience shipping production-grade applications end-to-end.
-            Independently built and deployed <strong>GymNexus</strong> — a live SaaS platform with JWT security, QR access, and
-            automated email workflows.
-          </p>
-          <p>
-            Solved DSA problems with strong foundations in OOP, DBMS, and REST API architecture. Seeking SDE roles.
-          </p>
+        <div className="font-sans text-sm md:text-base text-neutral-700 space-y-4 max-w-2xl leading-relaxed">
+          <div className="bg-neutral-50 p-4 md:p-6 neo-border neo-shadow-lg rounded-lg relative overflow-hidden">
+            {/* Terminal Top Bar decoration */}
+            <div className="flex gap-1.5 px-3 py-1.5 border-b border-black/10 -mx-4 -mt-4 md:-mx-6 md:-mt-6 mb-4 bg-neutral-100 items-center justify-between font-pixel text-[8px] text-neutral-400">
+              <span className="flex gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-red-400 border border-black/20" />
+                <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 border border-black/20" />
+                <span className="w-1.5 h-1.5 rounded-full bg-green-400 border border-black/20" />
+              </span>
+              <span>BIO_MODULE.EXE</span>
+              <span className="w-8" />
+            </div>
+
+            <p className="mb-4">
+              Full-stack Software Engineer with hands-on experience shipping production-grade applications end-to-end. Independently built and deployed <span className="font-bold text-black bg-[#ffe58f] px-1.5 py-0.5 border border-black rounded shadow-[1.5px_1.5px_0px_0px_#000]">GymNexus</span> — a live SaaS platform with JWT security, QR access, and automated email workflows.
+            </p>
+            <p className="mb-4">
+              Solved DSA problems with strong foundations in OOP, DBMS, and REST API architecture. Seeking SDE roles.
+            </p>
+            <div className="mt-6 pt-4 border-t border-dashed border-black/10 flex items-center justify-center">
+              <span className="font-pixel text-[8px] text-green-600 uppercase tracking-widest animate-pulse">
+                ● seeking SDE / software engineer roles
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 

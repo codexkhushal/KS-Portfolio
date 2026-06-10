@@ -10,25 +10,50 @@ interface Project {
   tags: string[];
   color: string;
   stats: React.ReactNode;
+  url?: string;
 }
 
-export const PortfolioView: React.FC = () => {
+interface PortfolioViewProps {
+  gymSsIdx: number;
+  setGymSsIdx: React.Dispatch<React.SetStateAction<number>>;
+  isScreenshotOpen: boolean;
+  setIsScreenshotOpen: (open: boolean) => void;
+}
+
+export const PortfolioView: React.FC<PortfolioViewProps> = ({
+  gymSsIdx,
+  setGymSsIdx,
+  isScreenshotOpen,
+  setIsScreenshotOpen,
+}) => {
   const [activeIdx, setActiveIdx] = useState(0);
+
+  const gymScreenshots = [
+    "/gymnexus_ss_1.png",
+    "/gymnexus_ss_2.png",
+    "/gymnexus_ss_3.png",
+    "/gymnexus_ss_4.png",
+    "/gymnexus_ss_5.png",
+    "/gymnexus_ss_6.png",
+    "/gymnexus_ss_7.png",
+    "/gymnexus_ss_8.png",
+    "/gymnexus_ss_9.png",
+  ];
 
   // Simulated live counter for GymNexus
   const [gymCheckins, setGymCheckins] = useState(42);
   const [bidValue, setBidValue] = useState(290);
   const [newsFeed, setNewsFeed] = useState<string[]>([
-    "System Update: Backend server successfully scaled to 3 instances.",
-    "Feature Released: JWT encryption updated to HS384.",
+    "Tech: Next.js 16 releases stable Turbopack compiler.",
+    "Science: NASA Mars rover discovers new water channels.",
   ]);
 
   const addMockNews = () => {
     const alerts = [
-      "Breaking: Spring Boot garbage collection optimization finished.",
-      "Update: Database replica synced in 1.4ms.",
-      "New Article: Full Stack architectural paradigms in 2026.",
-      "Alert: WebSocket handshake successfully validated.",
+      "Business: Global market shares reach record high.",
+      "Sports: Championship finals set for next Sunday.",
+      "Tech: Quantum computing breakthroughs in 2026.",
+      "Science: Deep ocean exploration reveals new marine species.",
     ];
     const randomAlert = alerts[Math.floor(Math.random() * alerts.length)];
     setNewsFeed((prev) => [randomAlert, prev[0]]);
@@ -37,40 +62,87 @@ export const PortfolioView: React.FC = () => {
   const projects: Project[] = [
     {
       id: "gymnexus",
-      title: "GymNexus SaaS",
+      title: "GymNexus",
       subtitle: "Live SaaS Gym Management Platform",
       color: "#ffd54f", // Yellow theme
-      tags: ["React.js", "Spring Boot", "MySQL", "WebSockets", "Docker"],
+      url: "https://gymnexus-seven.vercel.app/",
+      tags: ["React.js", "Spring Boot", "Java", "MySQL", "Spring Security (JWT)", "REST API"],
       description:
-        "A multi-tenant SaaS application that enables gym owners to automate memberships, schedule classes, track daily check-ins in real-time, and run monthly recurring billing audits.",
+        "A gym management SaaS covering member lifecycle, financial ledgers, and automated profile archiving, featuring Spring cron audits, automated HTML mailers, and digital QR passes.",
       stats: (
-        <div className="p-4 bg-neutral-50 neo-border rounded-lg flex flex-col gap-3">
-          <div className="flex justify-between items-center">
-            <span className="text-[10px] font-pixel text-neutral-500">SYSTEM STATUS:</span>
-            <span className="px-2 py-0.5 bg-[#22c55e] text-white text-[9px] font-pixel rounded-full animate-pulse">
-              ONLINE
-            </span>
+        <div className="p-3 bg-neutral-50 neo-border rounded-lg flex flex-col gap-2 relative h-[140px] overflow-hidden justify-between select-none">
+          <div className="flex justify-between items-center text-[9px] font-pixel">
+            <span className="text-neutral-500">GYMNEXUS SCREENSHOTS:</span>
+            <span className="text-neutral-400">{gymSsIdx + 1} / {gymScreenshots.length}</span>
           </div>
-          <div className="grid grid-cols-2 gap-2 text-center">
-            <div className="bg-white p-2 neo-border">
-              <div className="text-[9px] font-pixel text-neutral-400">ACTIVE MEMB.</div>
-              <div className="text-sm font-bold font-pixel">247</div>
+
+          <div className="relative flex-1 flex items-center justify-center px-8">
+            {/* Scroll Left Button */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setGymSsIdx((prev) => (prev - 1 + gymScreenshots.length) % gymScreenshots.length);
+              }}
+              className="absolute left-1 top-1/2 -translate-y-1/2 w-6 h-6 bg-white neo-btn flex items-center justify-center font-pixel text-[8px] z-20 hover:bg-neutral-100 cursor-pointer"
+            >
+              ◀
+            </button>
+
+            {/* Stack container */}
+            <div className="relative w-full h-[80px] flex items-center justify-center">
+              {gymScreenshots.map((src, i) => {
+                const relativeIdx = (i - gymSsIdx + gymScreenshots.length) % gymScreenshots.length;
+                
+                // Only render top 3 cards in the stack for visual clarity & performance
+                if (relativeIdx >= 3) return null;
+                
+                const isFront = relativeIdx === 0;
+
+                // Rotations and offsets for stack effect
+                const rotateDeg = relativeIdx === 0 ? 0 : relativeIdx === 1 ? 4 : -4;
+                const translateVal = relativeIdx === 0 ? "0px" : relativeIdx === 1 ? "4px" : "-4px";
+                const scaleVal = relativeIdx === 0 ? 1 : relativeIdx === 1 ? 0.92 : 0.85;
+                const zIndexVal = 10 - relativeIdx;
+
+                return (
+                  <div
+                    key={src}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (isFront) {
+                        setIsScreenshotOpen(!isScreenshotOpen);
+                      }
+                    }}
+                    style={{
+                      transform: `scale(${scaleVal}) rotate(${rotateDeg}deg) translateY(${translateVal})`,
+                      zIndex: zIndexVal,
+                      transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+                      cursor: isFront ? "pointer" : "default",
+                    }}
+                    className={`absolute w-[140px] h-[75px] bg-neutral-900 border border-black rounded shadow-[2px_2px_0px_0px_#000] overflow-hidden ${
+                      isFront ? "hover:scale-105 active:scale-95" : "brightness-50"
+                    }`}
+                  >
+                    <img
+                      src={src}
+                      alt={`GymNexus SS ${i + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                );
+              })}
             </div>
-            <div className="bg-white p-2 neo-border">
-              <div className="text-[9px] font-pixel text-neutral-400">CHECK-INS</div>
-              <div className="text-sm font-bold font-pixel text-[#7d1c2b] flex items-center justify-center gap-1">
-                <span>{gymCheckins}</span>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setGymCheckins((c) => c + 1);
-                  }}
-                  className="px-1.5 py-0.5 bg-neutral-100 neo-border hover:bg-neutral-200 text-[8px] active:translate-y-0.5"
-                >
-                  +
-                </button>
-              </div>
-            </div>
+
+            {/* Scroll Right Button */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setGymSsIdx((prev) => (prev + 1) % gymScreenshots.length);
+              }}
+              className="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 bg-white neo-btn flex items-center justify-center font-pixel text-[8px] z-20 hover:bg-neutral-100 cursor-pointer"
+            >
+              ▶
+            </button>
           </div>
         </div>
       ),
@@ -80,9 +152,9 @@ export const PortfolioView: React.FC = () => {
       title: "CampusKart",
       subtitle: "Student Bid & Trade Marketplace",
       color: "#d5a6ff", // Purple theme
-      tags: ["React", "Spring Boot", "MySQL", "REST APIs"],
+      tags: ["React.js", "Spring Boot", "MySQL", "WebSockets", "REST API"],
       description:
-        "A secure peer-to-peer campus marketplace restricting access to authenticated university emails. Built with a real-time bidding console and secure trade-meetup verification checks.",
+        "A college marketplace enabling peer-to-peer exchange, built with a layered Spring Boot architecture, REST APIs, real-time chat via WebSockets, and secure trade verification.",
       stats: (
         <div className="p-4 bg-neutral-50 neo-border rounded-lg flex flex-col gap-3">
           <div className="flex justify-between items-center text-[10px] font-pixel">
@@ -109,16 +181,16 @@ export const PortfolioView: React.FC = () => {
     },
     {
       id: "truewire",
-      title: "TrueWire News",
-      subtitle: "WebSocket Powered News Platform",
+      title: "TrueWire",
+      subtitle: "Lightweight News API Platform",
       color: "#ff8080", // Red theme
-      tags: ["React.js", "Java", "JWT Security", "WebSockets"],
+      tags: ["HTML5", "CSS", "JavaScript", "News API"],
       description:
-        "A real-time news ingestion and broadcasting feed. Features dynamic article updates pushing immediately to readers, secure content moderation portals, and custom JWT auth guards.",
+        "A lightweight news feed fetching live headlines across 8+ categories. Lazy-renders cards on selection to maintain a load under 50 KB with zero framework dependency.",
       stats: (
         <div className="p-4 bg-neutral-50 neo-border rounded-lg flex flex-col gap-3 h-[105px] overflow-hidden">
           <div className="flex justify-between items-center">
-            <span className="text-[9px] font-pixel text-neutral-500">LIVE FEED:</span>
+            <span className="text-[9px] font-pixel text-neutral-500">NEWS API FETCH:</span>
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -126,7 +198,7 @@ export const PortfolioView: React.FC = () => {
               }}
               className="px-2 py-0.5 bg-neutral-200 neo-border text-[8px] font-pixel hover:bg-neutral-300"
             >
-              TRIGGER FEED
+              REFRESH FEED
             </button>
           </div>
           <div className="space-y-1.5 overflow-hidden text-[9px] font-sans">
@@ -136,6 +208,35 @@ export const PortfolioView: React.FC = () => {
                 <span className="truncate">{feed}</span>
               </div>
             ))}
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "portfolio-site",
+      title: "Interactive SDE Portfolio",
+      subtitle: "Retro OS-Style Developer Portfolio",
+      color: "#4d88ff", // Blue theme
+      tags: ["React.js", "Next.js", "Tailwind CSS", "Framer Motion"],
+      description:
+        "A game-style SDE portfolio designed to simulate a desktop operating system environment. Features responsive coordinates bounds checking, interactive avatar dragging, preloaded sprite assets, and zero layout overflow.",
+      stats: (
+        <div className="p-4 bg-neutral-50 neo-border rounded-lg flex flex-col gap-3">
+          <div className="flex justify-between items-center text-[10px] font-pixel">
+            <span className="text-neutral-500">HOST STATUS:</span>
+            <span className="px-2 py-0.5 bg-[#22c55e] text-white text-[9px] font-pixel rounded-full animate-pulse">
+              ACTIVE
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-center text-[9px] font-pixel">
+            <div className="bg-white p-2 neo-border">
+              <div className="text-neutral-400 text-[8px] mb-1">LOAD SPEED</div>
+              <div className="text-xs font-bold text-green-600">323ms</div>
+            </div>
+            <div className="bg-white p-2 neo-border">
+              <div className="text-neutral-400 text-[8px] mb-1">FPS RATE</div>
+              <div className="text-xs font-bold text-blue-600">60 FPS</div>
+            </div>
           </div>
         </div>
       ),
@@ -240,9 +341,23 @@ export const PortfolioView: React.FC = () => {
                       <span className="font-pixel text-[8px] text-neutral-400 uppercase">
                         PROJECT_FILE_v1.0
                       </span>
-                      <h3 className="font-sans font-extrabold text-2xl text-black mt-1">
-                        {proj.title}
-                      </h3>
+                      <div className="flex items-center justify-between mt-1">
+                        <h3 className="font-sans font-extrabold text-2xl text-black">
+                          {proj.title}
+                        </h3>
+                        {proj.url && (
+                          <a
+                            href={proj.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="flex items-center gap-1 px-2 py-1 bg-white border border-black rounded shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] transition-all font-pixel text-[8px] text-black shrink-0 hover:bg-neutral-50 cursor-pointer"
+                          >
+                            <span>OPEN</span>
+                            <ExternalLink size={9} />
+                          </a>
+                        )}
+                      </div>
                       <p className="font-sans text-xs text-neutral-500 mt-1 font-semibold">
                         {proj.subtitle}
                       </p>
