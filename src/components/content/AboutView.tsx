@@ -28,7 +28,7 @@ export const AboutView: React.FC = () => {
     <div className="w-full max-w-4xl mx-auto px-3 py-6 md:px-6 md:py-20 select-none custom-cursor">
       {/* Bio Section */}
       <div className="mb-6 md:mb-16">
-        <h1 className="font-sans text-3xl md:text-5xl font-extrabold text-black tracking-tight mb-4">
+        <h1 className="font-pixel text-sm sm:text-base md:text-2xl font-black text-black tracking-wide mb-4 leading-normal uppercase">
           Hi, my name is Khushal Sharma.
         </h1>
         <h2 className="font-pixel text-xs sm:text-base md:text-xl text-[#7d1c2b] mb-4 md:mb-8 leading-relaxed">
@@ -87,7 +87,7 @@ export const AboutView: React.FC = () => {
                 <div className="w-2.5 h-2.5 bg-[#7d1c2b] neo-border mt-1.5 shrink-0" />
                 <div>
                   <h4 className="font-sans font-bold text-sm text-black">
-                    450+ LeetCode Problems Solved
+                    450+ <a href="https://leetcode.com/u/codexkhushal/" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#ffa116] transition-colors">LeetCode</a> Problems Solved
                   </h4>
                   <p className="font-sans text-xs text-neutral-500">
                     Consistent algorithmic practice & DSA mastery
@@ -111,7 +111,9 @@ export const AboutView: React.FC = () => {
                 <div className="w-2.5 h-2.5 bg-[#d5a6ff] neo-border mt-1.5 shrink-0" />
                 <div>
                   <h4 className="font-sans font-bold text-sm text-black">
-                    NPTEL Internet of Things Certified
+                    <a href="https://storage.googleapis.com/swayam-node2-production_certificates/examform/certificates/ns_ntr24_ed44/2415130018967_ntr24_ed44.pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=sa-google-drive%40swayam-node2-production.iam.gserviceaccount.com%2F20260610%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20260610T080152Z&X-Goog-Expires=300&X-Goog-SignedHeaders=host&X-Goog-Signature=d5bd27b02969e945cda520bdf623aa875a70c61621b87c0571d994b6692c4627bf5f5b9a880fd89ff1226c327a5b199e57efe22b93ec3f4c5e6c63565f81e93262e0ba95d881d8bcab4fb3ed57c9cb449d78df3f9335d447272916d3c4d373ab3aa09aae053ce12b91880b49aa5a6eb096844172a4daed60911bc518ac5308aaec421f9412dbcf1e2c4e3836b94754b5b6b2e81413f42f3fddd28526fba5a41ab8657fab10e2ee6ab22aad556edcb4d3cbd3684fe4dd4f48c065ad8040fccd025b541f9bbc0e6fab8b390adf13e48716010e712aedceb94e5cfa69deaae87b9b7c6c3c31f3f024a46f03133ce0b43c8656af30c6446e1c65f4f9a5a5e2979f02" target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-[#d5a6ff] transition-colors">
+                      NPTEL Internet of Things Certified
+                    </a>
                   </h4>
                   <p className="font-sans text-xs text-neutral-500">
                     Sensor interfacing & IoT network architectures

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useKeyboard } from "../hooks/useKeyboard";
 import { PixelCharacter } from "./PixelCharacter";
 import { PixelFolder } from "./PixelFolder";
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface GameBoardProps {
   onSelectFolder: (folder: "about" | "portfolio" | "contact") => void;
@@ -319,32 +320,32 @@ export const GameBoard: React.FC<GameBoardProps> = ({ onSelectFolder, initialFol
 
       {/* Mobile Virtual D-Pad Overlay (Rendered outside the board for full space) */}
       <div className="flex md:hidden flex-col items-center gap-1 mt-4 w-full select-none">
-        <div className="flex items-center justify-center gap-1">
+        <div className="flex items-center justify-center gap-1.5">
           <button
             onClick={() => handleMobileMove("left")}
-            className="w-10 h-10 bg-[#ffe58f] neo-btn rounded-md flex items-center justify-center font-pixel text-xs active:bg-[#ffd54f] select-none"
+            className="w-12 h-12 bg-[#ffe58f] neo-btn rounded-md flex items-center justify-center font-pixel text-sm active:bg-[#ffd54f] select-none"
           >
-            ◀
+            <ChevronLeft className="w-5 h-5 stroke-[3px]" />
           </button>
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1.5">
             <button
               onClick={() => handleMobileMove("up")}
-              className="w-10 h-10 bg-[#ffe58f] neo-btn rounded-md flex items-center justify-center font-pixel text-xs active:bg-[#ffd54f] select-none"
+              className="w-12 h-12 bg-[#ffe58f] neo-btn rounded-md flex items-center justify-center font-pixel text-sm active:bg-[#ffd54f] select-none"
             >
-              ▲
+              <ChevronUp className="w-5 h-5 stroke-[3px]" />
             </button>
             <button
               onClick={() => handleMobileMove("down")}
-              className="w-10 h-10 bg-[#ffe58f] neo-btn rounded-md flex items-center justify-center font-pixel text-xs active:bg-[#ffd54f] select-none"
+              className="w-12 h-12 bg-[#ffe58f] neo-btn rounded-md flex items-center justify-center font-pixel text-sm active:bg-[#ffd54f] select-none"
             >
-              ▼
+              <ChevronDown className="w-5 h-5 stroke-[3px]" />
             </button>
           </div>
           <button
             onClick={() => handleMobileMove("right")}
-            className="w-10 h-10 bg-[#ffe58f] neo-btn rounded-md flex items-center justify-center font-pixel text-xs active:bg-[#ffd54f] select-none"
+            className="w-12 h-12 bg-[#ffe58f] neo-btn rounded-md flex items-center justify-center font-pixel text-sm active:bg-[#ffd54f] select-none"
           >
-            ▶
+            <ChevronRight className="w-5 h-5 stroke-[3px]" />
           </button>
         </div>
         <p className="font-pixel text-[7px] text-neutral-400 mt-2">
