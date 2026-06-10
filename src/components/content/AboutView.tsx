@@ -3,25 +3,25 @@ import { Award, Briefcase, BookOpen } from "lucide-react";
 
 export const AboutView: React.FC = () => {
   const skills = [
-    "Java",
-    "C++",
-    "JavaScript",
-    "React.js",
-    "Spring Boot",
-    "Spring Security",
-    "JWT",
-    "REST APIs",
-    "WebSockets",
-    "MySQL",
-    "Docker",
-    "Git",
-    "Vercel",
-    "ZXing",
-    "DSA",
-    "OOP",
-    "DBMS",
-    "Networks",
-    "OS",
+    { name: "Java", tooltip: "Backend" },
+    { name: "C++", tooltip: "Systems" },
+    { name: "JavaScript", tooltip: "Web-Script" },
+    { name: "React.js", tooltip: "Frontend" },
+    { name: "Spring Boot", tooltip: "Microservices" },
+    { name: "Spring Security", tooltip: "Auth-Security" },
+    { name: "JWT", tooltip: "Secure-Token" },
+    { name: "REST APIs", tooltip: "Web-Service" },
+    { name: "WebSockets", tooltip: "Real-Time" },
+    { name: "MySQL", tooltip: "SQL-Database" },
+    { name: "Docker", tooltip: "Containers" },
+    { name: "Git", tooltip: "Version-Control" },
+    { name: "Vercel", tooltip: "Web-Hosting" },
+    { name: "ZXing", tooltip: "QR-Scanner" },
+    { name: "DSA", tooltip: "Algorithms" },
+    { name: "OOP", tooltip: "Object-Oriented" },
+    { name: "DBMS", tooltip: "Relational-Data" },
+    { name: "Networks", tooltip: "Connectivity" },
+    { name: "OS", tooltip: "Kernel-System" },
   ];
 
   return (
@@ -59,14 +59,20 @@ export const AboutView: React.FC = () => {
           <p className="font-sans text-xs md:text-sm text-neutral-500 mb-6">
             Here are the core technologies I build with on a daily basis:
           </p>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-x-3 gap-y-4">
             {skills.map((skill) => (
-              <span
-                key={skill}
-                className="px-3.5 py-1.5 bg-[#f8f8f8] neo-border rounded-md font-pixel text-[9px] text-black font-semibold hover:bg-[#d5a6ff] hover:-translate-y-0.5 transition-all cursor-pointer"
-              >
-                {skill}
-              </span>
+              <div key={skill.name} className="relative group inline-block">
+                <span className="px-3.5 py-1.5 bg-[#f8f8f8] neo-border rounded-md font-pixel text-[9px] text-black font-semibold hover:bg-[#d5a6ff] hover:-translate-y-0.5 transition-all cursor-pointer block">
+                  {skill.name}
+                </span>
+                
+                {/* Custom Retro Tooltip Bubble */}
+                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 bg-black text-white font-pixel text-[7px] tracking-wide rounded-md border-2 border-black shadow-[2px_2px_0px_0px_#ffe58f] opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-150 whitespace-nowrap z-30 transform translate-y-1 group-hover:translate-y-0">
+                  {skill.tooltip}
+                  {/* Arrow indicator */}
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-black" />
+                </div>
+              </div>
             ))}
           </div>
         </div>
