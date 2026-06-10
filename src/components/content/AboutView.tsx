@@ -25,13 +25,13 @@ export const AboutView: React.FC = () => {
   ];
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-6 py-12 md:py-20 select-none custom-cursor">
+    <div className="w-full max-w-4xl mx-auto px-3 py-6 md:px-6 md:py-20 select-none custom-cursor">
       {/* Bio Section */}
-      <div className="mb-12 md:mb-16">
+      <div className="mb-6 md:mb-16">
         <h1 className="font-sans text-3xl md:text-5xl font-extrabold text-black tracking-tight mb-4">
           Hi, my name is Khushal Sharma.
         </h1>
-        <h2 className="font-pixel text-base md:text-xl text-[#7d1c2b] mb-8 leading-relaxed">
+        <h2 className="font-pixel text-xs sm:text-base md:text-xl text-[#7d1c2b] mb-4 md:mb-8 leading-relaxed">
           I build scalable products, not just websites.
         </h2>
         <div className="font-sans text-base md:text-lg text-neutral-700 space-y-6 max-w-2xl leading-relaxed">
@@ -47,9 +47,9 @@ export const AboutView: React.FC = () => {
       </div>
 
       {/* Grid containing Experience and Arsenal */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 mt-6 md:mt-12">
         {/* Left Column: Tech Arsenal */}
-        <div className="bg-white p-6 neo-border neo-shadow">
+        <div className="bg-white p-4 md:p-6 neo-border neo-shadow">
           <div className="flex items-center gap-3 mb-6">
             <Briefcase className="w-6 h-6 stroke-[2.5px] text-black" />
             <h3 className="font-pixel text-xs md:text-sm text-black uppercase tracking-wider font-bold">
@@ -74,7 +74,7 @@ export const AboutView: React.FC = () => {
         {/* Right Column: Achievements & Education */}
         <div className="flex flex-col gap-6">
           {/* Achievements Card */}
-          <div className="bg-white p-6 neo-border neo-shadow flex-1 flex flex-col">
+          <div className="bg-white p-4 md:p-6 neo-border neo-shadow flex-1 flex flex-col">
             <div className="flex items-center gap-3 mb-6">
               <Award className="w-6 h-6 stroke-[2.5px] text-black" />
               <h3 className="font-pixel text-xs md:text-sm text-black uppercase tracking-wider font-bold">
@@ -122,7 +122,7 @@ export const AboutView: React.FC = () => {
           </div>
 
           {/* Education Card */}
-          <div className="bg-white p-6 neo-border neo-shadow flex-1 flex flex-col">
+          <div className="bg-white p-4 md:p-6 neo-border neo-shadow flex-1 flex flex-col">
             <div className="flex items-center gap-3 mb-6">
               <BookOpen className="w-6 h-6 stroke-[2.5px] text-black" />
               <h3 className="font-pixel text-xs md:text-sm text-black uppercase tracking-wider font-bold">

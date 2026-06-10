@@ -157,11 +157,10 @@ export const PixelFolder: React.FC<PixelFolderProps> = ({
   return (
     <div
       onClick={onClick}
-      className="flex flex-col items-center cursor-pointer group select-none transition-transform hover:scale-105"
-      style={{ width: "160px" }}
+      className="flex flex-col items-center cursor-pointer group select-none transition-transform hover:scale-105 w-[90px] sm:w-[130px] md:w-[160px]"
     >
       {/* Folder Sprite Container */}
-      <div className="relative w-28 h-24 mb-3 transition-transform duration-200 group-hover:-translate-y-1">
+      <div className="relative w-16 h-14 sm:w-22 sm:h-18 md:w-28 md:h-24 mb-1.5 md:mb-3 transition-transform duration-200 group-hover:-translate-y-1">
         
         {/* Underneath: Default Folder SVG */}
         <svg
@@ -227,7 +226,7 @@ export const PixelFolder: React.FC<PixelFolderProps> = ({
 
       {/* Retro outline label underneath */}
       <span
-        className="font-pixel text-xs tracking-wider text-center"
+        className="font-pixel text-[8px] sm:text-xs tracking-wider text-center"
         style={{
           color: defaultTheme.labelColor,
           fontWeight: "bold",

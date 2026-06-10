@@ -17,6 +17,7 @@ export const GameBoard: React.FC<GameBoardProps> = ({ onSelectFolder, initialFol
   const [playerPos, setPlayerPos] = useState({ x: 50, y: 75 });
   const [direction, setDirection] = useState<"up" | "down" | "left" | "right">("down");
   const [isMoving, setIsMoving] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const [frame, setFrame] = useState(0);
   const [activeFolder, setActiveFolder] = useState<"about" | "portfolio" | "contact" | null>(null);
 
@@ -38,6 +39,32 @@ export const GameBoard: React.FC<GameBoardProps> = ({ onSelectFolder, initialFol
     return () => resizeObserver.disconnect();
   }, []);
 
+  const getCharDimensions = () => {
+    const containerW = containerSize.width || 800;
+    if (containerW < 640) {
+      return { width: 70, height: 105 };
+    } else if (containerW < 768) {
+      return { width: 100, height: 150 };
+    } else {
+      return { width: 140, height: 210 };
+    }
+  };
+
+  const getBounds = () => {
+    const containerW = containerSize.width || 800;
+    const containerH = containerSize.height || 480;
+    const { width: charWidth, height: charHeight } = getCharDimensions();
+
+    const minX = ((charWidth / 2) / containerW) * 100;
+    const maxX = 100 - minX;
+
+    const scale = charHeight / 210;
+    const minY = ((30 * scale) / containerH) * 100;
+    const maxY = 100 - ((charHeight / 2) / containerH) * 100;
+
+    return { minX, maxX, minY, maxY };
+  };
+
   // Sprite animation tick (alternates walking frame)
   useEffect(() => {
     if (!isMoving) return;
@@ -49,6 +76,8 @@ export const GameBoard: React.FC<GameBoardProps> = ({ onSelectFolder, initialFol
 
   // Main game tick loop (updates percentage position at 60fps)
   useEffect(() => {
+    if (isDragging) return;
+
     let animationFrameId: number;
 
     const gameTick = () => {
@@ -80,20 +109,7 @@ export const GameBoard: React.FC<GameBoardProps> = ({ onSelectFolder, initialFol
           let nx = prev.x + dx;
           let ny = prev.y + dy;
 
-          // Character pixel size (140px wide, 210px high)
-          const charWidth = 140;
-          const charHeight = 210;
-
-          // Container bounds
-          const containerW = containerSize.width || 800;
-          const containerH = containerSize.height || 480;
-
-          // Convert to boundary percentages based on the visual character size
-          // Visual character is 140px wide and 140px high, placed at the bottom of the 210px container.
-          const minX = (70 / containerW) * 100;
-          const maxX = 100 - (70 / containerW) * 100;
-          const minY = (30 / containerH) * 100; // Allows head to go right up to the top border
-          const maxY = 100 - (105 / containerH) * 100; // Feet touch the bottom border
+          const { minX, maxX, minY, maxY } = getBounds();
 
           if (nx < minX) nx = minX;
           if (nx > maxX) nx = maxX;
@@ -109,7 +125,7 @@ export const GameBoard: React.FC<GameBoardProps> = ({ onSelectFolder, initialFol
 
     animationFrameId = requestAnimationFrame(gameTick);
     return () => cancelAnimationFrame(animationFrameId);
-  }, [keys, containerSize]);
+  }, [keys, containerSize, isDragging]);
 
   // Folder center positions in percentages
   const folderCenters = {
@@ -127,14 +143,17 @@ export const GameBoard: React.FC<GameBoardProps> = ({ onSelectFolder, initialFol
       const distX = Math.abs(playerPos.x - coords.x);
       const distY = Math.abs(playerPos.y - coords.y);
 
-      // Hitbox range in percentage units (tightened for better walkable area)
-      if (distX < 7.5 && distY < 8) {
+      // Hitbox range adapts to small screen
+      const hitX = containerSize.width < 640 ? 10 : 7.5;
+      const hitY = containerSize.width < 640 ? 12 : 8;
+
+      if (distX < hitX && distY < hitY) {
         detected = type;
       }
     });
 
     setActiveFolder(detected);
-  }, [playerPos]);
+  }, [playerPos, containerSize.width]);
 
   // On-screen mobile movement helpers using percentage steps
   const handleMobileMove = (dir: "up" | "down" | "left" | "right") => {
@@ -149,15 +168,7 @@ export const GameBoard: React.FC<GameBoardProps> = ({ onSelectFolder, initialFol
       if (dir === "up") ny -= step;
       if (dir === "down") ny += step;
 
-      const charWidth = 140;
-      const charHeight = 210;
-      const containerW = containerSize.width || 800;
-      const containerH = containerSize.height || 480;
-
-      const minX = (70 / containerW) * 100;
-      const maxX = 100 - (70 / containerW) * 100;
-      const minY = (30 / containerH) * 100;
-      const maxY = 100 - (105 / containerH) * 100;
+      const { minX, maxX, minY, maxY } = getBounds();
 
       return {
         x: Math.max(minX, Math.min(nx, maxX)),
@@ -165,6 +176,63 @@ export const GameBoard: React.FC<GameBoardProps> = ({ onSelectFolder, initialFol
       };
     });
     setTimeout(() => setIsMoving(false), 100);
+  };
+
+  // Pointer dragging handlers
+  const handlePointerDown = (e: React.PointerEvent) => {
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setIsDragging(true);
+    setIsMoving(true);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent) => {
+    if (!isDragging || !containerRef.current) return;
+
+    const rect = containerRef.current.getBoundingClientRect();
+    
+    // Relative coordinates
+    const relativeX = e.clientX - rect.left;
+    const relativeY = e.clientY - rect.top;
+
+    // Convert to percentage
+    let nx = (relativeX / rect.width) * 100;
+    let ny = (relativeY / rect.height) * 100;
+
+    const { minX, maxX, minY, maxY } = getBounds();
+
+    nx = Math.max(minX, Math.min(nx, maxX));
+    ny = Math.max(minY, Math.min(ny, maxY));
+
+    setPlayerPos((prev) => {
+      const dx = nx - prev.x;
+      const dy = ny - prev.y;
+
+      // Only change direction if movement is significant
+      if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
+        if (Math.abs(dx) > Math.abs(dy)) {
+          if (dx > 0) setDirection("right");
+          else setDirection("left");
+        } else {
+          if (dy > 0) setDirection("down");
+          else setDirection("up");
+        }
+      }
+
+      return { x: nx, y: ny };
+    });
+  };
+
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (!isDragging) return;
+    e.currentTarget.releasePointerCapture(e.pointerId);
+    setIsDragging(false);
+    setIsMoving(false);
+
+    // Immediate action on drop
+    if (activeFolder) {
+      onSelectFolder(activeFolder);
+    }
   };
 
   return (
@@ -227,12 +295,16 @@ export const GameBoard: React.FC<GameBoardProps> = ({ onSelectFolder, initialFol
 
         {/* Character Render (Percentage offset with translate-50% centering) */}
         <div
-          className="absolute z-20 pointer-events-none"
+          className="absolute z-20 pointer-events-auto cursor-grab active:cursor-grabbing touch-none select-none"
           style={{
             left: `${playerPos.x}%`,
             top: `${playerPos.y}%`,
             transform: "translate3d(-50%, -50%, 0)",
           }}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
         >
           <PixelCharacter direction={direction} isMoving={isMoving} frame={frame} />
         </div>
@@ -240,39 +312,44 @@ export const GameBoard: React.FC<GameBoardProps> = ({ onSelectFolder, initialFol
         {/* Instructions footer */}
         <div className="text-center z-10 mt-auto hidden md:block">
           <p className="font-pixel text-[8px] md:text-[9px] text-neutral-400 tracking-wider">
-            Use W A S D or Arrow Key to move
+            Use W A S D / Arrow Keys to move, or drag the character
           </p>
         </div>
       </div>
 
       {/* Mobile Virtual D-Pad Overlay (Rendered outside the board for full space) */}
-      <div className="flex md:hidden flex-col items-center gap-1.5 mt-6 w-full select-none">
-        <button
-          onClick={() => handleMobileMove("up")}
-          className="w-12 h-12 bg-[#ffe58f] neo-btn rounded-lg flex items-center justify-center font-pixel text-xs active:bg-[#ffd54f]"
-        >
-          ▲
-        </button>
-        <div className="flex gap-6">
+      <div className="flex md:hidden flex-col items-center gap-1 mt-4 w-full select-none">
+        <div className="flex items-center justify-center gap-1">
           <button
             onClick={() => handleMobileMove("left")}
-            className="w-12 h-12 bg-[#ffe58f] neo-btn rounded-lg flex items-center justify-center font-pixel text-xs active:bg-[#ffd54f]"
+            className="w-10 h-10 bg-[#ffe58f] neo-btn rounded-md flex items-center justify-center font-pixel text-xs active:bg-[#ffd54f] select-none"
           >
             ◀
           </button>
+          <div className="flex flex-col gap-1">
+            <button
+              onClick={() => handleMobileMove("up")}
+              className="w-10 h-10 bg-[#ffe58f] neo-btn rounded-md flex items-center justify-center font-pixel text-xs active:bg-[#ffd54f] select-none"
+            >
+              ▲
+            </button>
+            <button
+              onClick={() => handleMobileMove("down")}
+              className="w-10 h-10 bg-[#ffe58f] neo-btn rounded-md flex items-center justify-center font-pixel text-xs active:bg-[#ffd54f] select-none"
+            >
+              ▼
+            </button>
+          </div>
           <button
             onClick={() => handleMobileMove("right")}
-            className="w-12 h-12 bg-[#ffe58f] neo-btn rounded-lg flex items-center justify-center font-pixel text-xs active:bg-[#ffd54f]"
+            className="w-10 h-10 bg-[#ffe58f] neo-btn rounded-md flex items-center justify-center font-pixel text-xs active:bg-[#ffd54f] select-none"
           >
             ▶
           </button>
         </div>
-        <button
-          onClick={() => handleMobileMove("down")}
-          className="w-12 h-12 bg-[#ffe58f] neo-btn rounded-lg flex items-center justify-center font-pixel text-xs active:bg-[#ffd54f]"
-        >
-          ▼
-        </button>
+        <p className="font-pixel text-[7px] text-neutral-400 mt-2">
+          Drag avatar or tap buttons to traverse
+        </p>
       </div>
     </>
   );

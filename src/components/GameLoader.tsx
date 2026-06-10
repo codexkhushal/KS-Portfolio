@@ -19,6 +19,15 @@ export const GameLoader: React.FC<GameLoaderProps> = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
   const [statusIdx, setStatusIdx] = useState(0);
 
+  // Preload character sprites and avatar on mount to avoid visual pop-in
+  useEffect(() => {
+    const imagesToPreload = ["/char_front.png", "/char_back.png", "/char_side.png", "/avatar.jpg"];
+    imagesToPreload.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
+
   useEffect(() => {
     // Increment progress counter
     const progressInterval = setInterval(() => {

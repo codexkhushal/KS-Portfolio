@@ -215,7 +215,7 @@ export const ContactView: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 md:px-6 py-8 select-none custom-cursor flex flex-col items-center gap-10">
+    <div className="w-full max-w-4xl mx-auto px-2 md:px-6 py-4 md:py-8 select-none custom-cursor flex flex-col items-center gap-6 md:gap-10">
       
       {/* 1. Centered Avatar Capsule */}
       <div className="flex items-center gap-3 bg-[#1e1e24] px-5 py-2.5 rounded-full border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
@@ -252,9 +252,9 @@ export const ContactView: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 w-full mt-4">
         
         {/* Profile Card Stack (7 columns wide) */}
-        <div className="md:col-span-7 flex flex-col items-center justify-between min-h-[420px]">
+        <div className="md:col-span-7 flex flex-col items-center justify-between min-h-[380px] md:min-h-[420px]">
           
-          <div className="relative w-full max-w-sm h-[320px] flex items-center justify-center">
+          <div className="relative w-full max-w-sm h-[280px] sm:h-[320px] flex items-center justify-center">
             
             <span className="absolute -top-6 left-0 font-pixel text-[8px] text-neutral-400 uppercase tracking-widest">
               live profile connection
@@ -284,7 +284,7 @@ export const ContactView: React.FC = () => {
                 </a>
               </div>
               {/* Body */}
-              <div className="p-4 flex flex-col justify-between h-[230px]">
+              <div className="p-3 sm:p-4 flex flex-col justify-between h-[190px] sm:h-[230px]">
                 <div>
                   <div className="flex items-center gap-2">
                     <GithubIcon size={18} />
@@ -336,7 +336,7 @@ export const ContactView: React.FC = () => {
                 </a>
               </div>
               {/* Body */}
-              <div className="p-4 flex flex-col justify-between h-[230px]">
+              <div className="p-3 sm:p-4 flex flex-col justify-between h-[190px] sm:h-[230px]">
                 <div>
                   <div className="flex items-center justify-between border-b border-black/10 pb-2">
                     <span className="font-pixel text-[10px] text-neutral-600">PROBLEMS SOLVED:</span>
@@ -406,7 +406,7 @@ export const ContactView: React.FC = () => {
                 </a>
               </div>
               {/* Body */}
-              <div className="p-4 flex flex-col justify-between h-[230px]">
+              <div className="p-3 sm:p-4 flex flex-col justify-between h-[190px] sm:h-[230px]">
                 <div>
                   <div className="flex items-center gap-2">
                     <LinkedinIcon size={18} className="text-[#0077b5]" />

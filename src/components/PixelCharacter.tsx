@@ -25,7 +25,7 @@ export const PixelCharacter: React.FC<PixelCharacterProps> = ({
     <div className="relative select-none [perspective:1000px]">
       {/* 3D Character wrapper with smooth 3D rotation */}
       <div
-        className="relative w-[140px] h-[210px] origin-bottom"
+        className="relative w-[70px] h-[105px] sm:w-[100px] sm:h-[150px] md:w-[140px] md:h-[210px] origin-bottom"
         style={{
           transform: isLeft ? "rotateY(180deg)" : "rotateY(0deg)",
           transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
@@ -43,7 +43,7 @@ export const PixelCharacter: React.FC<PixelCharacterProps> = ({
       
       {/* Soft floor shadow underneath the feet */}
       <div
-        className="absolute bottom-[-3px] left-1/2 w-16 h-3.5 rounded-full blur-[1px] pointer-events-none"
+        className="absolute bottom-[-3px] left-1/2 w-8 h-1.5 sm:w-12 sm:h-2.5 md:w-16 md:h-3.5 rounded-full blur-[1px] pointer-events-none"
         style={{
           transform: "translateX(-50%)",
           background: "radial-gradient(ellipse, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0) 100%)",

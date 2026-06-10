@@ -147,7 +147,7 @@ export const PortfolioView: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-6 py-10 md:py-16 select-none custom-cursor flex flex-col md:flex-row gap-12 items-center justify-between">
+    <div className="w-full max-w-6xl mx-auto px-3 py-6 md:px-6 md:py-16 select-none custom-cursor flex flex-col md:flex-row gap-6 md:gap-12 items-center justify-between">
       
       {/* Left Column: Warped Name Logo & Bio highlights */}
       <div className="w-full md:w-[45%] flex flex-col justify-center items-center md:items-start text-center md:text-left">
@@ -182,7 +182,7 @@ export const PortfolioView: React.FC = () => {
 
       {/* Right Column: Isometric Stacked Browser Windows */}
       <div className="w-full md:w-[50%] flex flex-col items-center">
-        <div className="relative w-full max-w-md h-[430px] flex items-center justify-center">
+        <div className="relative w-full max-w-md h-[380px] sm:h-[430px] flex items-center justify-center">
           
           <span className="absolute top-0 right-4 font-pixel text-[9px] text-neutral-400 uppercase tracking-widest">
             the room of unfinished things
@@ -234,7 +234,7 @@ export const PortfolioView: React.FC = () => {
                   </div>
 
                   {/* Browser Body Panel */}
-                  <div className="p-5 flex flex-col justify-between min-h-[300px]">
+                  <div className="p-4 sm:p-5 flex flex-col justify-between min-h-[260px] sm:min-h-[300px]">
                     <div>
                       {/* Project Header */}
                       <span className="font-pixel text-[8px] text-neutral-400 uppercase">
