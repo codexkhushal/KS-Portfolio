@@ -53,13 +53,13 @@ export const AboutView: React.FC = () => {
             </div>
 
             <p className="mb-4">
-              Full-stack Software Engineer with hands-on experience shipping production-grade applications end-to-end. Independently built and deployed <span className="font-bold text-black bg-[#ffe58f] px-1.5 py-0.5 border border-black rounded shadow-[1.5px_1.5px_0px_0px_#000]">GymNexus</span> — a live SaaS platform with JWT security, QR access, and automated email workflows.
+              <strong>Full-stack Software Engineer</strong> with hands-on experience shipping production-grade applications end-to-end. Independently built and deployed <strong>GymNexus</strong> — a <strong>live SaaS platform</strong> with <strong>JWT security</strong>, <strong>QR access</strong>, and <strong>automated email workflows</strong>.
             </p>
             <p className="mb-4">
-              Pioneering agentic workflows by setting up multi-agent systems (such as Claude agents) to orchestrate and automate development cycles. Proficient with command-line developer agents and AI-native IDEs including Antigravity, Cursor, Codex, Claude Code, Gemini, and ChatGPT to optimize delivery velocity.
+              Pioneering <strong>agentic workflows</strong> by setting up <strong>multi-agent systems</strong> (such as <strong>Claude agents</strong>) to orchestrate and automate development cycles. Proficient with <strong>command-line developer agents</strong> and <strong>AI-native IDEs</strong> including <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>Codex</strong>, <strong>Claude Code</strong>, <strong>Gemini</strong>, and <strong>ChatGPT</strong>.
             </p>
             <p className="mb-4">
-              Solved DSA problems with strong foundations in OOP, DBMS, and REST API architecture. Seeking SDE roles.
+              Solved <strong>DSA problems</strong> with strong foundations in <strong>OOP</strong>, <strong>DBMS</strong>, and <strong>REST API architecture</strong>. Seeking <strong>SDE roles</strong>.
             </p>
             <div className="mt-6 pt-4 border-t border-dashed border-black/10 flex items-center justify-center">
               <span className="font-pixel text-[8px] text-green-600 uppercase tracking-widest animate-pulse">
