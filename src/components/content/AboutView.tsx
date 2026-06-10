@@ -99,7 +99,9 @@ export const AboutView: React.FC = () => {
                 <div className="w-2.5 h-2.5 bg-[#ffe58f] neo-border mt-1.5 shrink-0" />
                 <div>
                   <h4 className="font-sans font-bold text-sm text-black">
-                    NPTEL Cloud Computing Certified
+                    <a href="https://drive.google.com/drive/folders/1bWceOW2xRaHhisVTLXJqDCmTtNheueqU?usp=drive_link" target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-[#ffe58f] transition-colors">
+                      NPTEL Cloud Computing Certified
+                    </a>
                   </h4>
                   <p className="font-sans text-xs text-neutral-500">
                     Distributed systems & cloud service architectures
