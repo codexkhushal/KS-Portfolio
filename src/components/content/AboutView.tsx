@@ -22,6 +22,10 @@ export const AboutView: React.FC = () => {
     { name: "DBMS", tooltip: "Database Management System Software" },
     { name: "Networks", tooltip: "Interconnected Data Exchange Protocols" },
     { name: "OS", tooltip: "System Software Managing Hardware Assets" },
+    { name: "Agentic AI", tooltip: "Multi-Agent Orchestration & Development Workflows" },
+    { name: "Claude Code", tooltip: "CLI-Based Agentic Developer Agent" },
+    { name: "Cursor / Codex", tooltip: "AI-Native Code Editing Environments" },
+    { name: "Gemini & ChatGPT", tooltip: "Advanced LLMs for Pair Programming" },
   ];
 
   return (
@@ -49,6 +53,9 @@ export const AboutView: React.FC = () => {
 
             <p className="mb-4">
               Full-stack Software Engineer with hands-on experience shipping production-grade applications end-to-end. Independently built and deployed <span className="font-bold text-black bg-[#ffe58f] px-1.5 py-0.5 border border-black rounded shadow-[1.5px_1.5px_0px_0px_#000]">GymNexus</span> — a live SaaS platform with JWT security, QR access, and automated email workflows.
+            </p>
+            <p className="mb-4">
+              Pioneering agentic workflows by setting up multi-agent systems (such as Claude agents) to orchestrate and automate development cycles. Proficient with command-line developer agents and AI-native IDEs including Antigravity, Cursor, Codex, Claude Code, Gemini, and ChatGPT to optimize delivery velocity.
             </p>
             <p className="mb-4">
               Solved DSA problems with strong foundations in OOP, DBMS, and REST API architecture. Seeking SDE roles.

@@ -62,8 +62,9 @@ export default function ResumePage() {
           </h2>
           <p className="text-[13px] leading-relaxed text-neutral-800">
             Full-stack Software Engineer with hands-on experience shipping production-grade applications end-to-end. Independently
-            built and deployed GymNexus — a live SaaS platform with JWT security, QR access, and automated email workflows. Solved
-            DSA problems with strong foundations in OOP, DBMS, and REST API architecture. Seeking SDE roles.
+            built and deployed GymNexus — a live SaaS platform with JWT security, QR access, and automated email workflows. Experienced
+            in setting up AI multi-agent workflows (Claude agents) and leveraging AI-native environments (Antigravity, Cursor, Codex,
+            Claude Code, Gemini, ChatGPT) to accelerate development. Solved DSA problems with strong foundations in OOP, DBMS, and REST API architecture. Seeking SDE roles.
           </p>
         </div>
 
@@ -84,6 +85,9 @@ export default function ResumePage() {
             </p>
             <p>
               <strong className="font-sans font-bold text-xs text-black">Databases:</strong> MySQL
+            </p>
+            <p>
+              <strong className="font-sans font-bold text-xs text-black">AI & Agentic Tools:</strong> Claude Agents (Multi-Agent workflows), Antigravity, Cursor, Codex, Claude Code, Gemini, ChatGPT
             </p>
             <p>
               <strong className="font-sans font-bold text-xs text-black">Tools:</strong> Git, Docker, IntelliJ IDEA, Vercel, ZXing
