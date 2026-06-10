@@ -23,6 +23,7 @@ export const AboutView: React.FC = () => {
     { name: "Networks", tooltip: "Interconnected Data Exchange Protocols" },
     { name: "OS", tooltip: "System Software Managing Hardware Assets" },
     { name: "Agentic AI", tooltip: "Multi-Agent Orchestration & Development Workflows" },
+    { name: "Antigravity", tooltip: "Advanced Agentic Coding Environment" },
     { name: "Claude Code", tooltip: "CLI-Based Agentic Developer Agent" },
     { name: "Cursor / Codex", tooltip: "AI-Native Code Editing Environments" },
     { name: "Gemini & ChatGPT", tooltip: "Advanced LLMs for Pair Programming" },
