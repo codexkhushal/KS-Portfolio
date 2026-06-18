@@ -449,7 +449,7 @@ export const ContactView: React.FC = () => {
               className="flex-1 py-2.5 bg-[#ffe58f] neo-btn flex items-center justify-center gap-2 font-pixel text-[10px] text-black"
             >
               <FileText size={12} />
-              <span>RESUME.pdf</span>
+              <span>VIEW RESUME</span>
             </button>
           </div>
 
